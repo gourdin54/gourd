@@ -12,7 +12,9 @@
     + '#dl .n{background:#1c1c22;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px}'
     + '#dl a,#dl button{white-space:nowrap}'
     /* petit écran : en haut de l'écran verrouillé seulement, pour ne rien recouvrir ensuite */
-    + '@media(max-width:1100px){#dl{left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;flex-direction:column-reverse;align-items:center;width:max-content}#dl.ouvert-gourd{display:none}}';
+    + '@media(max-width:1100px){#dl{left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;flex-direction:column-reverse;align-items:center;width:max-content}#dl.ouvert-gourd:not(.montre){display:none}#dl.ouvert-gourd.montre{top:calc(52px + env(safe-area-inset-top,0px))}#dl.ouvert-gourd .l{display:none}#gst .gvb{display:none}}'
+    /* grand écran : le bouton en bas à gauche suffit, pas besoin du second dans la barre */
+    + '#gst #dlbar{border:0;cursor:pointer;margin-left:10px;border-radius:999px;padding:7px 12px;background:#0a84ff;color:#fff;font:600 12px/1 -apple-system,"Segoe UI",system-ui,sans-serif;white-space:nowrap}@media(min-width:1101px){#gst #dlbar{display:none}}';
   var boite = document.createElement('div');
   boite.id = 'dl';
   var note = document.createElement('div'); note.className = 'n'; note.hidden = true;
@@ -40,6 +42,14 @@
     setInterval(function () {
       var v = document.getElementById('gosl');
       boite.classList.toggle('ouvert-gourd', !!v && !v.getClientRects().length);
+      // petit écran, une fois l'écran verrouillé passé : un bouton à côté du numéro de version, en haut, garde l'appli accessible
+      var badge = document.querySelector('#gst .gver');
+      if (badge && !document.getElementById('dlbar')) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.id = 'dlbar'; b.textContent = 'Appli Windows';
+        b.onclick = function () { note.hidden = !boite.classList.toggle('montre'); };
+        badge.after(b);
+      }
     }, 400);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monter); else monter();
