@@ -2174,8 +2174,8 @@ maj();addEventListener('resize',maj);
 </script>
 <script src="telecharger.js" defer></script>
 <body>
-<div id="gst"><div class="gver" title="Alpha 0.3 build · Obsidian Depth"><span>Alpha</span><b>0.3</b><span class="gvb">build · Obsidian Depth</span></div><span class="sp"></span><button type="button" class="gq" id="gfind" aria-label="Rechercher" title="Rechercher (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.400 15.400 5 5"/></svg></button><span class="gck" id="gck"></span></div>
-<div id="gosl" hidden role="button" tabindex="0" aria-label="Déverrouiller"><div class="gl1"><p id="gld"></p><time id="glt"></time><h2 id="glh">Bonjour</h2><small id="gls"></small></div><div class="gl2" id="glw"></div><div class="gl3"><i></i><div class="gdev"><span>Building</span><div class="gver big" title="Alpha 0.3 build · Obsidian Depth"><span>Alpha</span><b>0.3</b></div></div></div></div>
+<div id="gst"><div class="gver" title="Alpha 0.3.1 build · Obsidian Depth"><span>Alpha</span><b>0.3.1</b><span class="gvb">build · Obsidian Depth</span></div><span class="sp"></span><button type="button" class="gq" id="gfind" aria-label="Rechercher" title="Rechercher (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.400 15.400 5 5"/></svg></button><span class="gck" id="gck"></span></div>
+<div id="gosl" hidden role="button" tabindex="0" aria-label="Déverrouiller"><div class="gl1"><p id="gld"></p><time id="glt"></time><h2 id="glh">Bonjour</h2><small id="gls"></small></div><div class="gl2" id="glw"></div><div class="gl3"><i></i><div class="gdev"><span>Building</span><div class="gver big" title="Alpha 0.3.1 build · Obsidian Depth"><span>Alpha</span><b>0.3.1</b></div></div></div></div>
 <div class="wrap">
 <!-- ===== ACCUEIL ===== -->
 <div class="page" id="pg-accueil">
@@ -3330,6 +3330,22 @@ function scrubBind(svg){const at=e=>{const P=svg._P;if(!P||!P.length)return;cons
   let j=svg._si<0?P.length-1:svg._si;j=k=='ArrowLeft'?Math.max(0,j-1):k=='ArrowRight'?Math.min(P.length-1,j+1):k=='Home'?0:P.length-1;scrubSet(svg,j)});
  svg.addEventListener('blur',()=>scrubOff(svg))}
 scrubBind($('hchart'));scrubBind($('hcch'));
+/* ================= LE JOUR CHANGE, GOURD EST RESTÉ OUVERT (0.3.1) ================= */
+/* « now » (01-base-finances) est fixé au chargement. L'appli Windows reste ouverte des jours près de l'horloge :
+   on le remet à l'heure et on ramène sur aujourd'hui les vues qui étaient sur l'ancien jour. */
+const jourAbonnes=[];
+function jourRedessine(){render();renderRap();renderCal();renderHealth()}
+function jourVerifie(){const d=new Date(),avant=ymd(now),mois=mkey(now);now.setTime(d.getTime());   /* l'heure aussi : « en retard », « prochain rendez-vous » */
+ if(ymd(d)!=avant){
+  if(mkey(cur)==mois)cur=new Date(d.getFullYear(),d.getMonth(),1);
+  if(csel==avant){csel=ymd(d);ccur=new Date(d.getFullYear(),d.getMonth(),1)}
+  if(hsel==avant)hsel=ymd(d);
+  jourRedessine()}
+ for(const f of jourAbonnes)try{f()}catch(e){console.error(e)}}
+window.gourdJour=jourVerifie;   /* l'appli Windows l'appelle aussi : les minuteries d'une page cachée sont ralenties */
+setTimeout(jourVerifie,1500);setInterval(jourVerifie,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){jourVerifie();jourRedessine()}});
+window.addEventListener('gos:data',()=>setTimeout(jourVerifie,200));
 /* ===== Finances : onglets façon Santé (tuiles + tendance + détail) ===== */
 const FT={d:'all',r:'inc',e:'liv'},FP={d:'6',r:'6',e:'12'},FTS={};
 const FI={all:'M12 19V5M6 11l6-6 6 6',logement:'M4 11 12 4l8 7v9h-5.5v-5.5h-5V20H4z',courses:'M3 4h2l2.4 11h11L21 8H6.2M9 20h.01M18 20h.01',sorties:'M8 3v8a2 2 0 0 0 4 0V3M10 13v8M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9',transport:'M5 16V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8M5 12h14M7 19v-3M17 19v-3',shopping:'M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0',autre:'M5 12h.01M12 12h.01M19 12h.01',
@@ -3988,10 +4004,10 @@ function gShow(){$('gosl').hidden=false;gLock()}
    sa page propose de l'ouvrir à l'extérieur. Le moteur de rendu arrivera avec la version Linux. */
 const WBK='web.v1',WBN='gourd://nouvel-onglet',WBF=[['Guide','gourd://guide'],['Wikipédia','https://fr.wikipedia.org/'],['YouTube','https://www.youtube.com/'],['GitHub','https://github.com/'],['OpenStreetMap','https://www.openstreetmap.org/'],['Flathub','https://flathub.org/']];
 let W0=null,wbId=1;
-const WBG={'':['Guide','Les bases, en quatre pages.',[['Les fichiers','gourd://guide/fichiers','Ouvrir, ranger, retrouver'],['Les raccourcis','gourd://guide/raccourcis','Aller plus vite au clavier'],['La version 0.3','gourd://guide/version','Où en est le système']]],
+const WBG={'':['Guide','Les bases, en quatre pages.',[['Les fichiers','gourd://guide/fichiers','Ouvrir, ranger, retrouver'],['Les raccourcis','gourd://guide/raccourcis','Aller plus vite au clavier'],['La version 0.3.1','gourd://guide/version','Où en est le système']]],
  fichiers:['Les fichiers','Un clic sélectionne, un double-clic ouvre. Au doigt, un seul appui suffit.',['Le chemin, en haut, est cliquable : reviens directement au dossier voulu.','Un fichier supprimé passe par la corbeille. Tu peux le restaurer.','Une image ou un texte s\'ouvre en aperçu, sans quitter le dossier.']],
  raccourcis:['Les raccourcis','Dans l\'explorateur et le navigateur.',['Ctrl + K : rechercher partout','Alt + ← et Alt + → : page ou dossier précédent, suivant','Espace : aperçu d\'un fichier','F2 : renommer','Suppr : mettre à la corbeille']],
- version:['La version 0.3','Alpha 0.3, en construction.',['L\'interface tourne aujourd\'hui dans une page web.','Nouveau : l\'appli Windows, à télécharger depuis cette page.','Dans l\'appli seulement : note éclair, rappels Windows, commandes du PC et mises à jour automatiques.','Tes données restent dans ce navigateur, sur cet appareil.','La base Linux est prévue ensuite.','Tout peut encore changer.']]};
+ version:['La version 0.3.1','Alpha 0.3.1, en construction.',['L\'interface tourne aujourd\'hui dans une page web.','Nouveau : l\'appli Windows, à télécharger depuis cette page.','Dans l\'appli seulement : note éclair, rappels Windows, commandes du PC et mises à jour automatiques.','Tes données restent dans ce navigateur, sur cet appareil.','La base Linux est prévue ensuite.','Tout peut encore changer.']]};
 function wbLoad(){if(W0)return W0;try{W0=JSON.parse(localStorage.getItem(WBK)||'null')}catch(e){}if(!W0||!Array.isArray(W0.tabs)||!W0.tabs.length)W0={tabs:[{h:[WBN],n:0}],a:0,fav:WBF.map(x=>[...x]),hist:[]};for(const t of W0.tabs)t.id=wbId++;W0.a=Math.min(Math.max(0,W0.a|0),W0.tabs.length-1);return W0}
 const wbSave=()=>{try{localStorage.setItem(WBK,JSON.stringify(W0))}catch(e){}},wbT=()=>W0.tabs[W0.a],wbU=t=>t.h[t.n];
 const wbHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};

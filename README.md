@@ -4,11 +4,11 @@
 
 Gourd réunit au même endroit les choses du quotidien : calendrier, finances, santé, tâches, notes, fichiers, navigateur. Le tout dans une interface soignée, à la manière d'un Mac, sans avoir besoin d'un Mac.
 
-Aujourd'hui, Gourd est en **version 0.3 (alpha)** : une application web d'une seule page qui imite un bureau, et la même en **application Windows**. Plus tard viendra Gourd OS, un vrai système Linux. Pour l'instant, ce n'est pas encore le cas.
+Aujourd'hui, Gourd est en **version 0.3.1 (alpha)** : une application web d'une seule page qui imite un bureau, et la même en **application Windows**. Plus tard viendra Gourd OS, un vrai système Linux. Pour l'instant, ce n'est pas encore le cas.
 
-## Gourd 0.3 pour Windows
+## Gourd 0.3.1 pour Windows
 
-📥 **[Télécharger Gourd 0.3](https://gourdin54.github.io/gourd/maj/Gourd-setup-0.3.0.exe)** (Windows 10 et 11, à ouvrir sur un PC)
+📥 **[Télécharger Gourd 0.3.1](https://gourdin54.github.io/gourd/maj/Gourd-setup-0.3.1.exe)** (Windows 10 et 11, à ouvrir sur un PC)
 
 Dans l'appli en plus de la version web : tes données dans un fichier sur ton PC, note éclair, rappels en notification Windows, commandes du PC (Wi-Fi, Bluetooth, son, veille) et mises à jour automatiques.
 
